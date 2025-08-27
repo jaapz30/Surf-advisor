@@ -1,0 +1,90 @@
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+:root{--accent:#e10600;--card:#fff;--border:#e1e5ea;--text:#121416;--muted:#667085;--good:#0b8a38;--goodbg:#E8F5E9;--goodborder:#b3e0be;--shadow:0 6px 14px rgba(16,24,40,.06);--tileMinW:360px;}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f7f8fb;color:var(--text)}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:4px solid var(--accent);background:#0b0b0b;color:#fff}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{height:44px;width:auto}
+.titles h1{margin:0;font-size:20px;font-weight:800}
+.subtitle{margin:2px 0 0;opacity:.8;font-size:12px}
+.icon-btn{background:var(--accent);border:none;border-radius:12px;padding:8px;cursor:pointer;box-shadow:0 2px 8px rgba(225,6,0,.2)}
+.icon-btn img{width:20px;height:20px}
+.container{max-width:1000px;margin:0 auto;padding:14px}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+.card-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border)}
+.card-body{padding:12px 14px}
+.ico{width:18px;height:18px;vertical-align:-3px}
+.note{font-size:12px;color:var(--muted)}
+.notice{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff8e6;color:#7a4a00;border:1px solid #ffd9a8;border-radius:12px;padding:10px 12px;margin:10px 0}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer}
+.btn.small{padding:6px 8px;font-size:12px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #d0d5dd}
+.spots-row,.days-row{display:flex;gap:16px;overflow-x:auto;padding:14px}
+.scroll-hint{font-size:12px;color:var(--muted);padding:0 14px;margin-top:-8px}
+.days-row{mask-image:linear-gradient(to right, transparent 0, black 24px, black calc(100% - 24px), transparent 100%)}
+/* Tiles */
+.tile{display:grid;grid-template-rows:auto auto auto auto auto;row-gap:12px;position:relative;min-width:var(--tileMinW);border:1.6px solid #d8dee6;border-radius:14px;padding:16px;background:#fff;transition:background .2s,color .2s,border-color .2s, box-shadow .2s; box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.tile.ok{background:var(--goodbg);color:var(--good);border-color:var(--goodborder);box-shadow:0 6px 16px rgba(11,138,56,.14)}
+.tile-head{display:grid;grid-template-columns:24px 1fr 24px;align-items:center;column-gap:10px}
+.tile-head .name{font-weight:800;letter-spacing:.2px;font-size:16px;line-height:1.25;display:flex;align-items:center}
+.tile-head .wicon{width:22px;height:22px}
+.tile-head .trophy{width:22px;height:22px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:center;grid-auto-rows:minmax(22px,auto)}
+.metrics .kv{display:flex;align-items:center;gap:8px;white-space:nowrap;line-height:1.25;min-width:0}
+.metrics .kv b{font-size:16px;white-space:nowrap}
+.metrics .kv em{font-style:normal;color:var(--muted);font-size:12px;margin-left:4px}
+.summary-block{display:grid;row-gap:4px}
+.rel,.gust{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-top:2px}
+.badge-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar-wrap{width:100%;height:10px;background:#eef2f7;border-radius:999px;overflow:hidden;border:1px solid #e4e7ec}
+.bar{height:100%;width:0%}
+.rel-high{background:#3ccb74}.rel-fair{background:#f7cf4a}.rel-doubt{background:#f5a742}.rel-low{background:#ff7a7a}
+.gust-low{background:#3ccb74}.gust-mid{background:#f7cf4a}.gust-high{background:#ff7a7a}
+.label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+.summary-title{color:var(--muted);font-weight:600}
+summary{cursor:pointer}
+.chart-wrap{padding:10px 12px}
+.chart-wrap.tight{height:160px}
+.skeleton-card,.skeleton-day{background:linear-gradient(90deg,#eef2f7,#f7f8fb,#eef2f7);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:14px}
+.skeleton-card{width:360px;height:154px}
+.skeleton-day{width:300px;height:170px}
+@keyframes sk{0%{background-position:0 0}100%{background-position:-200% 0}}
+.dialog{border:none;border-radius:16px;padding:0;box-shadow:var(--shadow)}
+.dialog-body{padding:16px;min-width:300px}
+.dialog-body label{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:12px}
+.dialog-body input{padding:8px 10px;border:1px solid #d0d5dd;border-radius:10px}
+.footer{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:12px;opacity:.75}
+canvas{max-width:100%}
+
+/* mobile tightening */
+@media(max-width:430px){
+  :root{ --tileMinW: 340px; }
+  .metrics{grid-template-columns:1fr 1fr; gap:10px 14px}
+  .metrics .kv b{font-size:15px}
+  .tile{padding:14px}
+  .card-head h2{font-size:22px}
+}
+@media(max-width:370px){
+  :root{ --tileMinW: 320px; }
+  .metrics .kv b{font-size:14px}
+}
+/* Health check */
+.health{padding:10px 0}.health-legend{display:flex;gap:8px;margin-bottom:8px}.health-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hcard{border:1px dashed var(--border);border-radius:12px;padding:10px 12px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.hcard h4{margin:0 0 6px;font-size:14px}.small{font-size:12px;color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #e4e7ec;font-size:11px;background:#f9fafb;line-height:1}
+.chip.ok{background:#e7f9ed;color:#0b8a38;border-color:#b8ebc7}.chip.miss{background:#f3f3f3;color:#666;border-color:#d9d9d9}
+
+/* === FIX16: prevent metric text overlap on all widths === */
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 16px; grid-auto-rows:auto}
+.metrics .kv{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 6px; min-width:0; white-space:normal; overflow:hidden}
+.metrics .kv b{white-space:nowrap; font-size:16px}
+.metrics .kv em{white-space:nowrap}
+@media(max-width:860px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:430px){
+  .metrics .kv b{font-size:15px}
+}
+@media(max-width:370px){
+  .metrics .kv b{font-size:14px}
+}

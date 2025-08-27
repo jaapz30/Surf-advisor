@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SWA Surfadvisor v2</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/ensemble.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SWA Surfadvisor" class="logo"/>
+      <div class="titles">
+        <h1>SWA Surfadvisor v2</h1>
+        <p class="subtitle">Multi-model surfadvies voor IJsselmeer &amp; Flevoland</p>
+      </div>
+    </div>
+    <button id="btnSettings" class="icon-btn" aria-label="Instellingen"><img src="assets/gear.svg" alt=""/></button>
+  </header>
+  <main class="container">
+    <div id="notice" class="notice" hidden><span id="noticeText"></span><button id="btnRetry" class="btn small">Opnieuw</button></div>
+
+    <section class="card">
+      <div class="card-head"><h2>Beste spot vandaag <img src="assets/trophy.svg" class="ico" alt=""/></h2></div>
+      <div id="bestSpots" class="spots-row"><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Komende 7 dagen — Schokkerhaven</h2><div class="note">(venster 07:00–17:00)</div></div>
+      <div class="scroll-hint">↔ veeg voor meer dagen</div>
+      <div id="days" class="days-row"><div class="skeleton-day"></div><div class="skeleton-day"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Live windkaart</h2></div>
+      <div class="windy-wrap">
+        <div class="note" style="margin:4px 0 8px">Pin: <b>Schokkerhaven (52.6128, 5.7489)</b></div>
+        <iframe title="Windy kaart - Schokkerhaven" width="100%" height="420" frameborder="0"
+          src="https://embed.windy.com/embed2.html?lat=52.6128&lon=5.7489&detailLat=52.6128&detailLon=5.7489&marker=true&message=true&zoom=12&overlay=wind&level=surface"></iframe>
+      </div>
+    </section>
+
+    <details class="card">
+      <summary class="card-head"><h2>Uitleg &amp; status</h2></summary>
+      <div class="card-body">
+        <h3>Hoe werken de voorspellingen?</h3>
+        <p><b>Data:</b> uitsluitend Open-Meteo per model en per spot (parallelle fetch). Modellen: KNMI HARMONIE AROME NL, ICON-D2, ICON-EU, ECMWF IFS 0.25°, GFS Global, KNMI Seamless, Météo-France ARPEGE EU.</p>
+        <p><b>Ensemble:</b> per uur gewogen gemiddelde (0–6u: HARMONIE+ICON-D2; 6–48u: ECMWF+ICON-EU; >48u: ECMWF+GFS; KNMI Seamless altijd +10%). Richting via vector-gemiddelde. Weericoon uit cloud_cover.</p>
+        <p><b>Gust-fix:</b> 3-punts median smoothing, spike-clamp en cap (vlag ≤1.7×wind en ≥ wind).</p>
+        <p><b>Zelflerende bias:</b> EWMA uit consensus van modellen (t/m H-1). Soft-caps: ≤20% (wind), ≤30% (vlag). Schokkerhaven: area-blend (Ketelhaven+Marknesse) +5% exposure.</p>
+        <p><b>Betrouwbaarheid:</b> tanh(cv), 3-punts smoothing, horizon-penalty; clamp 35–95%.</p>
+
+        <h3>Modellen in deze run</h3>
+        <div id="activeModelsSummary" class="small"></div>
+
+        <h3>Systeemstatus (health check)</h3>
+        <div class="health">
+          <div class="health-legend"><span class="chip ok">OK</span><span class="chip miss">Ontbreekt</span></div>
+          <div id="healthCards" class="health-cards"></div>
+        </div>
+      </div>
+    </details>
+  </main>
+  <dialog id="dlgSettings" class="dialog">
+    <form method="dialog" class="dialog-body">
+      <h3>Instellingen</h3>
+      <label>Windsnelheidsdrempel (kn) <input id="inpThreshold" type="number" min="1" step="1" value="15"/></label>
+      <label>Dagvenster start <input id="inpStart" type="time" value="07:00"/></label>
+      <label>Dagvenster eind <input id="inpEnd" type="time" value="17:00"/></label>
+      <menu><button class="btn ghost" value="cancel">Annuleren</button><button id="btnSave" class="btn" value="default">Opslaan</button></menu>
+    </form>
+  </dialog>
+  <footer class="footer"><span>© SWA Surfadvisor v2</span><span id="lastUpdated"></span></footer>
+</body></html>
